@@ -4,10 +4,6 @@ window.renderListener =
     {
         if (window.Livewire) 
         {
-            document.addEventListener('DOMContentLoaded', () => 
-            {
-                eval(onRender);
-            });
             document.addEventListener('livewire:navigated', () => 
             {
                 eval(onRender);

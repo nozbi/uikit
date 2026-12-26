@@ -25,22 +25,22 @@ window.appTemplateBuilder = {
         document.getElementById(dropdownId).style.display = "none";
     },
 
-    init(dropdownId, buttonId) 
+    init(dropdownId, buttonId)
     {
+        this.listenerController?.abort();
+        this.listenerController = new AbortController();
+        const signal = this.listenerController.signal;
         const btn = document.getElementById(buttonId).querySelector("button");
         const dropdown = document.getElementById(dropdownId);
-        document.addEventListener("click", (event) => 
-        {
+        document.addEventListener("click", (event) => {
             appTemplateBuilder.hideDropdownOnClick(event, btn, dropdown);
-        }, true);
-        document.addEventListener("scroll", (event) => 
-        {
+        }, { capture: true, signal });
+        document.addEventListener("scroll", (event) => {
             appTemplateBuilder.hideDropdownOnScroll(event, btn, dropdown);
-        }, true);
-        window.addEventListener("resize", () => 
-        {
+        }, { capture: true, signal });
+        window.addEventListener("resize", () => {
             appTemplateBuilder.hideDropdown(btn, dropdown);
-        });
+        }, { signal });
     },
 
     hideDropdownOnClick(event, btn, dropdown) 
